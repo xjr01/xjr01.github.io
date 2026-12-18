@@ -18,7 +18,7 @@
   {% for post in site.publications reversed %}
     <div class="paper-item">
       <div class="paper-image-container">
-        <img src="{{ post.image | prepend: "/images/publications/" | prepend: base_path }}" alt="GaussianFluids" class="paper-image">
+        <img src="{{ post.image | prepend: "/images/publications/" | prepend: base_path }}" alt="{{ post.title | escape }}" class="paper-image">
       </div>
       <div class="paper-content">
         <h3 class="paper-title">
