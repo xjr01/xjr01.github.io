@@ -40,6 +40,9 @@
           {% if post.projecturl %}
             <a href="{{ post.projecturl }}" class="paper-link">Project Page</a>
           {% endif %}
+          {% if post.bilibiliurl %}
+            <a href="{{ post.bilibiliurl | escape }}" class="paper-link" target="_blank" rel="noopener noreferrer">Bilibili</a>
+          {% endif %}
           {% if post.codeurl %}
             <a href="{{ post.codeurl }}" class="paper-link">Code</a>
           {% endif %}
