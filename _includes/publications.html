@@ -29,9 +29,15 @@
           {% endif %}
         </h3>
         <p class="paper-authors">{{ post.authors }}</p>
-        <p class="paper-venue"><em>{{ post.venue }}</em></p>
+        {% if post.preprint %}
+          <p class="paper-venue"><em>Preprint, {{ post.date | date: "%Y" }}</em></p>
+        {% else %}
+          <p class="paper-venue"><em>{{ post.venue }}</em></p>
+        {% endif %}
         <div class="paper-links">
-          {% if post.paperpath %}
+          {% if post.paperurl %}
+            <a href="{{ post.paperurl | escape }}" class="paper-link">Paper</a>
+          {% elsif post.paperpath %}
             <a href="{{ post.paperpath | prepend: base_path }}" class="paper-link">PDF</a>
           {% endif %}
           {% if post.doi %}
@@ -39,6 +45,9 @@
           {% endif %}
           {% if post.projecturl %}
             <a href="{{ post.projecturl }}" class="paper-link">Project Page</a>
+          {% endif %}
+          {% if post.videourl %}
+            <a href="{{ post.videourl | escape }}" class="paper-link" target="_blank" rel="noopener noreferrer">Video</a>
           {% endif %}
           {% if post.bilibiliurl %}
             <a href="{{ post.bilibiliurl | escape }}" class="paper-link" target="_blank" rel="noopener noreferrer">Bilibili</a>
