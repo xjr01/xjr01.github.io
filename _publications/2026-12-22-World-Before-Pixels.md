@@ -1,7 +1,7 @@
 ---
 title: "World Before Pixels: Agentic Physical Simulation for Text-to-Video Synthesis"
 authors: "Ziyi Liu<sup>*</sup>, Bingrui Gong<sup>*</sup>, Yizao Tang, Xuxuan He, Jingrui Xing, Baoquan Chen<sup>&dagger;</sup>, Xingyu Ni<sup>&dagger;</sup>, Mengyu Chu<sup>&dagger;</sup>"
-image: "WorldBeforePixels.jpg"
+image: "WorldBeforePixels.png"
 collection: publications
 permalink: /publication/2026-12-22-World-Before-Pixels
 excerpt: ''
