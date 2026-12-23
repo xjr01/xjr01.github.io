@@ -28,7 +28,12 @@
             <a href="{{ post.doi }}">{{ post.title }}</a>
           {% endif %}
         </h3>
-        <p class="paper-authors">{{ post.authors }}</p>
+        {% assign authors = post.authors | split: ", " %}
+        <p class="paper-authors">
+          {%- for author in authors -%}
+            <span>{{ author }}</span>{% unless forloop.last %}, {% endunless %}
+          {%- endfor -%}
+        </p>
         {% if post.preprint %}
           <p class="paper-venue"><em>Preprint, {{ post.date | date: "%Y" }}</em></p>
         {% else %}
@@ -116,6 +121,12 @@
 
 .paper-authors {
   color: #333;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.paper-authors span {
+  white-space: nowrap;
 }
 
 .paper-venue {
